@@ -2,7 +2,7 @@
 	"name": "Trigger_Every_1_Minute",
 	"properties": {
 		"annotations": [],
-		"runtimeState": "Stopped",
+		"runtimeState": "Started",
 		"pipelines": [
 			{
 				"pipelineReference": {
