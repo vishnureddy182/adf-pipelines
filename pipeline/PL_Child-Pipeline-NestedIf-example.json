@@ -17,7 +17,7 @@
 				"typeProperties": {
 					"source": {
 						"type": "AzureSqlSource",
-						"sqlReaderQuery": "select count (*) as RecordCount from saleslt.customer",
+						"sqlReaderQuery": "select count (*) as RecordCount from dbo.Customer",
 						"queryTimeout": "02:00:00",
 						"partitionOption": "None"
 					},
@@ -42,7 +42,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"expression": {
-						"value": "@greater(activity('Get Customer Count').output.firstRow.RecordCount,500)",
+						"value": "@less(activity('Get Customer Count').output.firstRow.RecordCount,500)",
 						"type": "Expression"
 					},
 					"ifTrueActivities": [
