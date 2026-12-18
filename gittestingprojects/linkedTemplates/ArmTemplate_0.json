@@ -347,11 +347,12 @@
 				"typeProperties": {
 					"location": {
 						"type": "AzureBlobFSLocation",
-						"folderPath": {
+						"fileName": {
 							"value": "@dataset().folderName",
 							"type": "Expression"
 						},
-						"fileSystem": "landing"
+						"folderPath": "landing",
+						"fileSystem": "bronze"
 					},
 					"columnDelimiter": ",",
 					"escapeChar": "\\",

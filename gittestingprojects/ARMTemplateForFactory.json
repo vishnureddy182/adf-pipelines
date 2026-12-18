@@ -150,8 +150,8 @@
 								"referenceName": "DS_SQL_DB_Generic",
 								"type": "DatasetReference",
 								"parameters": {
-									"schemaName": "saleslt",
-									"tableName": "Customer"
+									"schemaName": "dbo",
+									"tableName": "FactBookings"
 								}
 							}
 						],
@@ -6241,11 +6241,12 @@
 				"typeProperties": {
 					"location": {
 						"type": "AzureBlobFSLocation",
-						"folderPath": {
+						"fileName": {
 							"value": "@dataset().folderName",
 							"type": "Expression"
 						},
-						"fileSystem": "landing"
+						"folderPath": "landing",
+						"fileSystem": "bronze"
 					},
 					"columnDelimiter": ",",
 					"escapeChar": "\\",
