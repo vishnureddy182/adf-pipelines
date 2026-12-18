@@ -18,10 +18,7 @@
 		"type": "AzureSqlTable",
 		"schema": [],
 		"typeProperties": {
-			"schema": {
-				"value": "@dataset().schemaName",
-				"type": "Expression"
-			},
+			"schema": "@dataset().schemaName",
 			"table": {
 				"value": "@dataset().tableName",
 				"type": "Expression"
