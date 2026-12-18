@@ -46,7 +46,7 @@
 						"referenceName": "DS_SQL_DB_Generic",
 						"type": "DatasetReference",
 						"parameters": {
-							"schemaName": "saleslt",
+							"schemaName": "dbo",
 							"tableName": {
 								"value": "@pipeline().parameters.entityName",
 								"type": "Expression"
