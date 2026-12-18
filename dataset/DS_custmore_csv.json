@@ -10,9 +10,9 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"fileName": "SalesLT.Customer.txt",
-				"folderPath": "CSV",
-				"fileSystem": "landing"
+				"fileName": "dbo.Customer.txt",
+				"folderPath": "Customer",
+				"fileSystem": "bronze"
 			},
 			"columnDelimiter": ",",
 			"escapeChar": "\\",
