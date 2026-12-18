@@ -95,7 +95,7 @@
 			}
 		],
 		"typeProperties": {
-			"schema": "SalesLT",
+			"schema": "dbo",
 			"table": "Product"
 		}
 	},
