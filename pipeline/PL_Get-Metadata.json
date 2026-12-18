@@ -20,7 +20,14 @@
 						"type": "DatasetReference"
 					},
 					"fieldList": [
-						"size"
+						"columnCount",
+						"contentMD5",
+						"exists",
+						"itemName",
+						"itemType",
+						"lastModified",
+						"size",
+						"structure"
 					],
 					"storeSettings": {
 						"type": "AzureBlobFSReadSettings",
