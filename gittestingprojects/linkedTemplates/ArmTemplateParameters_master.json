@@ -21,19 +21,19 @@
 			"value": ""
 		},
 		"ADLS_LS_properties_typeProperties_url": {
-			"value": "https://missionadebathch8adls23.dfs.core.windows.net/"
+			"value": "https://projectstorageaccout.dfs.core.windows.net/"
 		},
 		"AzureSqlDatabase1_properties_typeProperties_server": {
-			"value": "databaseserveradf.database.windows.net"
+			"value": "projectdbservergithub.database.windows.net"
 		},
 		"AzureSqlDatabase1_properties_typeProperties_database": {
-			"value": "azuresqldbfortesting"
+			"value": "projectdatabase"
 		},
 		"AzureSqlDatabase1_properties_typeProperties_userName": {
-			"value": "Abhilash"
+			"value": "projectserver"
 		},
 		"LS_AzureKeyVault_properties_typeProperties_baseUrl": {
-			"value": "https://azuretrainingbatch8.vault.azure.net/"
+			"value": "https://projectgithub.vault.azure.net/"
 		},
 		"LS_AzureSqlDatabase_Using_keyVault_properties_typeProperties_server": {
 			"value": "databaseserveradf.database.windows.net"
