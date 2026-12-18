@@ -47,7 +47,7 @@
 						"type": "DatasetReference",
 						"parameters": {
 							"schemaName": "dbo",
-							"tableName": "FactBookings"
+							"tableName": "Customer"
 						}
 					}
 				],
