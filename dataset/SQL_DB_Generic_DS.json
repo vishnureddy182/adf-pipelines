@@ -7,8 +7,7 @@
 		},
 		"parameters": {
 			"schemaName": {
-				"type": "string",
-				"defaultValue": "saleslt"
+				"type": "string"
 			},
 			"tableName": {
 				"type": "string"

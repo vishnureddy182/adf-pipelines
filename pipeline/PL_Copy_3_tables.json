@@ -57,7 +57,7 @@
 									"referenceName": "SQL_DB_Generic_DS",
 									"type": "DatasetReference",
 									"parameters": {
-										"schemaName": "saleslt",
+										"schemaName": "dbo",
 										"tableName": {
 											"value": "@item()",
 											"type": "Expression"
@@ -88,7 +88,7 @@
 				"defaultValue": [
 					"Customer",
 					"Product",
-					"CustomerAddress"
+					"Address"
 				]
 			}
 		},
