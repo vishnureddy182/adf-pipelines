@@ -5,14 +5,13 @@
 		"annotations": [],
 		"type": "AzureSqlDatabase",
 		"typeProperties": {
-			"server": "databaseserveradf.database.windows.net",
-			"database": "azuresqldbfortesting",
+			"server": "projectdbservergithub.database.windows.net",
+			"database": "projectdatabase",
 			"encrypt": "mandatory",
 			"trustServerCertificate": false,
-			"hostNameInCertificate": "",
 			"authenticationType": "SQL",
-			"userName": "Abhilash",
-			"encryptedCredential": "ew0KICAiVmVyc2lvbiI6ICIyMDE3LTExLTMwIiwNCiAgIlByb3RlY3Rpb25Nb2RlIjogIktleSIsDQogICJTZWNyZXRDb250ZW50VHlwZSI6ICJQbGFpbnRleHQiLA0KICAiQ3JlZGVudGlhbElkIjogIkRBVEFGQUNUT1JZQEEyRDExRUE1LThGREUtNDlDNy1BODQwLTNDQzE2QzUyRDk4N180ZWZmODJiMy1iYWNiLTRjY2UtYjVlNi1kYmNkOWE0MzdjZTciDQp9"
+			"userName": "projectserver",
+			"encryptedCredential": "ew0KICAiVmVyc2lvbiI6ICIyMDE3LTExLTMwIiwNCiAgIlByb3RlY3Rpb25Nb2RlIjogIktleSIsDQogICJTZWNyZXRDb250ZW50VHlwZSI6ICJQbGFpbnRleHQiLA0KICAiQ3JlZGVudGlhbElkIjogIkRBVEFGQUNUT1JZQEFEQTg2QUEzLUVFMDYtNEQzNi1BQzExLTYxOTA3NzhBNDk3Rl9jZDRlMTRmNi0zNmQ4LTRiZTEtOTA4Ni0xNDI4ODY4Njc4MmMiDQp9"
 		}
 	}
 }
