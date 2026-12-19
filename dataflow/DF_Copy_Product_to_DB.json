@@ -70,7 +70,7 @@
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     ignoreNoFilesFound: false) ~> inputProductFile",
-				"inputProductFile filter(ProductID ==1) ~> filterproduct",
+				"inputProductFile filter(Color=='black') ~> filterproduct",
 				"filterproduct derive(isColorFlag = equalsIgnoreCase(Color,'Black')) ~> addcolorflag",
 				"addcolorflag select(mapColumn(",
 				"          ProdID = ProductID,",
