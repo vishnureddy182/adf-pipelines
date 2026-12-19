@@ -284,7 +284,7 @@
 				"typeProperties": {
 					"location": {
 						"type": "AzureBlobFSLocation",
-						"fileName": "saleslt.Product.txt",
+						"fileName": "Products_100_records.csv",
 						"folderPath": "Product",
 						"fileSystem": "landing"
 					},
@@ -465,8 +465,8 @@
 					}
 				],
 				"typeProperties": {
-					"schema": "SalesLT",
-					"table": "Product"
+					"schema": "dbo",
+					"table": "Customer"
 				}
 			},
 			"dependsOn": []
@@ -484,7 +484,7 @@
 				"type": "AzureSqlTable",
 				"schema": [],
 				"typeProperties": {
-					"schema": "SalesLT",
+					"schema": "dbo",
 					"table": "Product"
 				}
 			},
@@ -504,7 +504,7 @@
 				"typeProperties": {
 					"location": {
 						"type": "AzureBlobFSLocation",
-						"fileName": "SalesLT.Product.txt",
+						"fileName": "Products_100_records.csv",
 						"folderPath": "Product",
 						"fileSystem": "landing"
 					},
@@ -752,8 +752,8 @@
 					}
 				],
 				"typeProperties": {
-					"schema": "dbo",
-					"table": "Employee_SCDType2"
+					"schema": "saleslt",
+					"table": "CustomerData"
 				}
 			},
 			"dependsOn": []
@@ -876,7 +876,7 @@
 					}
 				],
 				"typeProperties": {
-					"schema": "SalesLT",
+					"schema": "dbo",
 					"table": "Customer"
 				}
 			},
@@ -893,8 +893,7 @@
 				},
 				"parameters": {
 					"schemaName": {
-						"type": "string",
-						"defaultValue": "saleslt"
+						"type": "string"
 					},
 					"tableName": {
 						"type": "string"

@@ -151,7 +151,7 @@
 								"type": "DatasetReference",
 								"parameters": {
 									"schemaName": "dbo",
-									"tableName": "FactBookings"
+									"tableName": "Customer"
 								}
 							}
 						],
@@ -230,8 +230,8 @@
 								"referenceName": "DS_SQL_DB_Generic",
 								"type": "DatasetReference",
 								"parameters": {
-									"schemaName": "inventory",
-									"tableName": "Products"
+									"schemaName": "dbo",
+									"tableName": "Product"
 								}
 							}
 						],
@@ -310,8 +310,8 @@
 								"referenceName": "DS_SQL_DB_Generic",
 								"type": "DatasetReference",
 								"parameters": {
-									"schemaName": "sales",
-									"tableName": "Orders"
+									"schemaName": "dbo",
+									"tableName": "Address"
 								}
 							}
 						],
@@ -361,7 +361,7 @@
 						"typeProperties": {
 							"source": {
 								"type": "AzureSqlSource",
-								"sqlReaderQuery": "select count (*) as RecordCount from saleslt.customer",
+								"sqlReaderQuery": "select count (*) as RecordCount from dbo.Customer",
 								"queryTimeout": "02:00:00",
 								"partitionOption": "None"
 							},
@@ -387,7 +387,7 @@
 						"userProperties": [],
 						"typeProperties": {
 							"expression": {
-								"value": "@greater(activity('Get Customer Count').output.firstRow.RecordCount,500)",
+								"value": "@less(activity('Get Customer Count').output.firstRow.RecordCount,500)",
 								"type": "Expression"
 							},
 							"ifTrueActivities": [
@@ -483,7 +483,7 @@
 						"typeProperties": {
 							"source": {
 								"type": "AzureSqlSource",
-								"sqlReaderQuery": "select count (*) as RecordCount from saleslt.customer",
+								"sqlReaderQuery": "select count (*) as RecordCount from dbo.customer",
 								"queryTimeout": "02:00:00",
 								"partitionOption": "None"
 							},
@@ -645,7 +645,7 @@
 											"referenceName": "SQL_DB_Generic_DS",
 											"type": "DatasetReference",
 											"parameters": {
-												"schemaName": "saleslt",
+												"schemaName": "dbo",
 												"tableName": {
 													"value": "@item()",
 													"type": "Expression"
@@ -679,7 +679,7 @@
 						"defaultValue": [
 							"Customer",
 							"Product",
-							"CustomerAddress"
+							"Address"
 						]
 					}
 				},
@@ -740,7 +740,7 @@
 								"referenceName": "DS_SQL_DB_Generic",
 								"type": "DatasetReference",
 								"parameters": {
-									"schemaName": "saleslt",
+									"schemaName": "dbo",
 									"tableName": {
 										"value": "@pipeline().parameters.entityName",
 										"type": "Expression"
@@ -1300,7 +1300,7 @@
 								"type": "DatasetReference",
 								"parameters": {
 									"folderName": {
-										"value": "Product/@{formatDateTime(utcNow(),'yyyy')}/@{formatDateTime(utcNow(),'MM')}/@{formatDateTime(utcNow(),'dd')}/@{formatDateTime(utcNow(),'hh')}/@{formatDateTime(utcNow(),'mm')}/@{formatDateTime(utcNow(),'ss')}",
+										"value": "Product/@{formatDateTime(utcNow(),'yyyy')}/@{formatDateTime(utcNow(),'MM')}/@{formatDateTime(utcNow(),'dd')}/@{formatDateTime(utcNow(),'HH')}/@{formatDateTime(utcNow(),'mm')}/@{formatDateTime(utcNow(),'ss')}/Product.csv",
 										"type": "Expression"
 									}
 								}
@@ -2040,7 +2040,7 @@
 						"userProperties": [],
 						"typeProperties": {
 							"items": {
-								"value": "@activity('Get Child Item').output.childItems",
+								"value": "@activity('Get Child Item').output.childItems  ",
 								"type": "Expression"
 							},
 							"activities": [
@@ -2165,7 +2165,14 @@
 								"parameters": {}
 							},
 							"fieldList": [
-								"childItems"
+								"columnCount",
+								"contentMD5",
+								"exists",
+								"itemName",
+								"itemType",
+								"lastModified",
+								"size",
+								"structure"
 							],
 							"storeSettings": {
 								"type": "AzureBlobFSReadSettings",
@@ -2373,7 +2380,7 @@
 						"userProperties": [],
 						"typeProperties": {
 							"expression": {
-								"value": "@activity('Check file exist').output.exists",
+								"value": "@activity('Check file exist').output.exists ",
 								"type": "Expression"
 							},
 							"ifTrueActivities": [
@@ -2628,7 +2635,7 @@
 						"typeProperties": {
 							"source": {
 								"type": "AzureSqlSource",
-								"sqlReaderQuery": "select count (*) as RecordCount from saleslt.product",
+								"sqlReaderQuery": "select count (*) as RecordCount from dbo.product",
 								"queryTimeout": "02:00:00",
 								"partitionOption": "None"
 							},
@@ -2654,7 +2661,7 @@
 						"userProperties": [],
 						"typeProperties": {
 							"expression": {
-								"value": "@greater(activity('Get Product Count').output.firstRow.RecordCount,200)",
+								"value": "@less(activity('Get Product Count').output.firstRow.RecordCount,200)\n",
 								"type": "Expression"
 							},
 							"ifTrueActivities": [
@@ -2912,7 +2919,7 @@
 						"typeProperties": {
 							"source": {
 								"type": "AzureSqlSource",
-								"sqlReaderQuery": "select max (ModifiedDate) as LastRecordDate from salesLT.customer",
+								"sqlReaderQuery": "select max (CreatedDate) as LastRecordDate from dbo.customer",
 								"queryTimeout": "02:00:00",
 								"partitionOption": "None"
 							},
@@ -2947,7 +2954,7 @@
 							"source": {
 								"type": "AzureSqlSource",
 								"sqlReaderQuery": {
-									"value": "select * from saleslt.customer where ModifiedDate > '@{activity('ACT_LKP_Get_High_WaterMark_TimeStamp').output.firstRow.Prop_0}' and ModifiedDate <= '@{activity('ACT_LKP_Get_Last_Modified_TimeStamp').output.firstRow.LastRecordDate}'",
+									"value": "select * from dbo.customer where CreatedDate > '@{activity('ACT_LKP_Get_High_WaterMark_TimeStamp').output.firstRow.Prop_0}' and CreatedDate <= '@{activity('ACT_LKP_Get_Last_Modified_TimeStamp').output.firstRow.LastRecordDate}'",
 									"type": "Expression"
 								},
 								"queryTimeout": "02:00:00",
@@ -6323,6 +6330,7 @@
 				"typeProperties": {
 					"location": {
 						"type": "AzureBlobFSLocation",
+						"fileName": "dbo.Customer.txt",
 						"folderPath": "Customer",
 						"fileSystem": "landing"
 					},
@@ -6747,7 +6755,7 @@
 				"typeProperties": {
 					"location": {
 						"type": "AzureBlobFSLocation",
-						"fileName": "saleslt.Product.txt",
+						"fileName": "Products_100_records.csv",
 						"folderPath": "Product",
 						"fileSystem": "landing"
 					},
@@ -6930,8 +6938,8 @@
 					}
 				],
 				"typeProperties": {
-					"schema": "SalesLT",
-					"table": "Product"
+					"schema": "dbo",
+					"table": "Customer"
 				}
 			},
 			"dependsOn": [
@@ -6951,7 +6959,7 @@
 				"type": "AzureSqlTable",
 				"schema": [],
 				"typeProperties": {
-					"schema": "SalesLT",
+					"schema": "dbo",
 					"table": "Product"
 				}
 			},
@@ -6973,7 +6981,7 @@
 				"typeProperties": {
 					"location": {
 						"type": "AzureBlobFSLocation",
-						"fileName": "SalesLT.Product.txt",
+						"fileName": "Products_100_records.csv",
 						"folderPath": "Product",
 						"fileSystem": "landing"
 					},
@@ -7231,8 +7239,8 @@
 					}
 				],
 				"typeProperties": {
-					"schema": "dbo",
-					"table": "Employee_SCDType2"
+					"schema": "saleslt",
+					"table": "CustomerData"
 				}
 			},
 			"dependsOn": [
@@ -7361,7 +7369,7 @@
 					}
 				],
 				"typeProperties": {
-					"schema": "SalesLT",
+					"schema": "dbo",
 					"table": "Customer"
 				}
 			},
@@ -7380,8 +7388,7 @@
 				},
 				"parameters": {
 					"schemaName": {
-						"type": "string",
-						"defaultValue": "saleslt"
+						"type": "string"
 					},
 					"tableName": {
 						"type": "string"
@@ -7473,9 +7480,9 @@
 				"typeProperties": {
 					"location": {
 						"type": "AzureBlobFSLocation",
-						"fileName": "SalesLT.Customer.txt",
-						"folderPath": "CSV",
-						"fileSystem": "landing"
+						"fileName": "dbo.Customer.txt",
+						"folderPath": "Customer",
+						"fileSystem": "bronze"
 					},
 					"columnDelimiter": ",",
 					"escapeChar": "\\",
@@ -7756,8 +7763,8 @@
 					}
 				],
 				"typeProperties": {
-					"schema": "SalesLT",
-					"table": "Product"
+					"schema": "dbo",
+					"table": "Address"
 				}
 			},
 			"dependsOn": [
@@ -7841,8 +7848,8 @@
 					}
 				],
 				"typeProperties": {
-					"schema": "SalesLT",
-					"table": "Customer"
+					"schema": "dbo",
+					"table": "Product"
 				}
 			},
 			"dependsOn": [
@@ -7860,8 +7867,7 @@
 				},
 				"parameters": {
 					"schemaName": {
-						"type": "string",
-						"defaultValue": "saleslt"
+						"type": "string"
 					},
 					"tableName": {
 						"type": "string"
@@ -8324,16 +8330,16 @@
 					],
 					"scriptLines": [
 						"source(output(",
-						"          ProductID as short,",
+						"          ProductID as string,",
 						"          Name as string,",
 						"          ProductNumber as string,",
 						"          Color as string,",
-						"          StandardCost as double,",
-						"          ListPrice as double,",
+						"          StandardCost as string,",
+						"          ListPrice as string,",
 						"          Size as string,",
-						"          Weight as double,",
-						"          ProductCategoryID as short,",
-						"          ProductModelID as short,",
+						"          Weight as string,",
+						"          ProductCategoryID as string,",
+						"          ProductModelID as string,",
 						"          SellStartDate as string,",
 						"          SellEndDate as string,",
 						"          DiscontinuedDate as string,",
@@ -8345,7 +8351,7 @@
 						"     allowSchemaDrift: true,",
 						"     validateSchema: false,",
 						"     ignoreNoFilesFound: false) ~> inputProductFile",
-						"inputProductFile filter(ProductID > 800) ~> filterproduct",
+						"inputProductFile filter(Color=='black') ~> filterproduct",
 						"filterproduct derive(isColorFlag = equalsIgnoreCase(Color,'Black')) ~> addcolorflag",
 						"addcolorflag select(mapColumn(",
 						"          ProdID = ProductID,",

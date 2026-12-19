@@ -144,7 +144,7 @@
 								"type": "DatasetReference",
 								"parameters": {
 									"folderName": {
-										"value": "Product/@{formatDateTime(utcNow(),'yyyy')}/@{formatDateTime(utcNow(),'MM')}/@{formatDateTime(utcNow(),'dd')}/@{formatDateTime(utcNow(),'hh')}/@{formatDateTime(utcNow(),'mm')}/@{formatDateTime(utcNow(),'ss')}",
+										"value": "Product/@{formatDateTime(utcNow(),'yyyy')}/@{formatDateTime(utcNow(),'MM')}/@{formatDateTime(utcNow(),'dd')}/@{formatDateTime(utcNow(),'HH')}/@{formatDateTime(utcNow(),'mm')}/@{formatDateTime(utcNow(),'ss')}/Product.csv",
 										"type": "Expression"
 									}
 								}
@@ -779,7 +779,7 @@
 						"userProperties": [],
 						"typeProperties": {
 							"items": {
-								"value": "@activity('Get Child Item').output.childItems",
+								"value": "@activity('Get Child Item').output.childItems  ",
 								"type": "Expression"
 							},
 							"activities": [
@@ -901,7 +901,14 @@
 								"parameters": {}
 							},
 							"fieldList": [
-								"childItems"
+								"columnCount",
+								"contentMD5",
+								"exists",
+								"itemName",
+								"itemType",
+								"lastModified",
+								"size",
+								"structure"
 							],
 							"storeSettings": {
 								"type": "AzureBlobFSReadSettings",
@@ -1104,7 +1111,7 @@
 						"userProperties": [],
 						"typeProperties": {
 							"expression": {
-								"value": "@activity('Check file exist').output.exists",
+								"value": "@activity('Check file exist').output.exists ",
 								"type": "Expression"
 							},
 							"ifTrueActivities": [
@@ -1353,7 +1360,7 @@
 						"typeProperties": {
 							"source": {
 								"type": "AzureSqlSource",
-								"sqlReaderQuery": "select count (*) as RecordCount from saleslt.product",
+								"sqlReaderQuery": "select count (*) as RecordCount from dbo.product",
 								"queryTimeout": "02:00:00",
 								"partitionOption": "None"
 							},
@@ -1379,7 +1386,7 @@
 						"userProperties": [],
 						"typeProperties": {
 							"expression": {
-								"value": "@greater(activity('Get Product Count').output.firstRow.RecordCount,200)",
+								"value": "@less(activity('Get Product Count').output.firstRow.RecordCount,200)\n",
 								"type": "Expression"
 							},
 							"ifTrueActivities": [
@@ -1629,7 +1636,7 @@
 						"typeProperties": {
 							"source": {
 								"type": "AzureSqlSource",
-								"sqlReaderQuery": "select max (ModifiedDate) as LastRecordDate from salesLT.customer",
+								"sqlReaderQuery": "select max (CreatedDate) as LastRecordDate from dbo.customer",
 								"queryTimeout": "02:00:00",
 								"partitionOption": "None"
 							},
@@ -1664,7 +1671,7 @@
 							"source": {
 								"type": "AzureSqlSource",
 								"sqlReaderQuery": {
-									"value": "select * from saleslt.customer where ModifiedDate > '@{activity('ACT_LKP_Get_High_WaterMark_TimeStamp').output.firstRow.Prop_0}' and ModifiedDate <= '@{activity('ACT_LKP_Get_Last_Modified_TimeStamp').output.firstRow.LastRecordDate}'",
+									"value": "select * from dbo.customer where CreatedDate > '@{activity('ACT_LKP_Get_High_WaterMark_TimeStamp').output.firstRow.Prop_0}' and CreatedDate <= '@{activity('ACT_LKP_Get_Last_Modified_TimeStamp').output.firstRow.LastRecordDate}'",
 									"type": "Expression"
 								},
 								"queryTimeout": "02:00:00",
