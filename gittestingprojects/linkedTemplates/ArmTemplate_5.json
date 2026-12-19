@@ -9,7 +9,7 @@
 		},
 		"Trigger_Storage_1_properties_typeProperties_scope": {
 			"type": "string",
-			"defaultValue": "/subscriptions/7ae103b2-6c79-4a9d-8d5c-4e07d943529d/resourceGroups/azuredetrainingdeepak/providers/Microsoft.Storage/storageAccounts/missionadebathch8adls23"
+			"defaultValue": "/subscriptions/f5dd6491-d5dd-407b-95ab-04112858f9a5/resourceGroups/vishnu/providers/Microsoft.Storage/storageAccounts/projectstorageaccout"
 		}
 	},
 	"variables": {
@@ -894,7 +894,7 @@
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"annotations": [],
-				"runtimeState": "Stopped",
+				"runtimeState": "Started",
 				"pipelines": [
 					{
 						"pipelineReference": {
@@ -913,8 +913,8 @@
 				],
 				"type": "BlobEventsTrigger",
 				"typeProperties": {
-					"blobPathBeginsWith": "/landing/blobs/F1/",
-					"blobPathEndsWith": ".csv",
+					"blobPathBeginsWith": "/bronze/blobs/landing/",
+					"blobPathEndsWith": ".txt",
 					"ignoreEmptyBlobs": true,
 					"scope": "[parameters('Trigger_Storage_1_properties_typeProperties_scope')]",
 					"events": [
