@@ -15,6 +15,12 @@
 					"referenceName": "PL_Increamental_Pipeline",
 					"type": "PipelineReference"
 				}
+			},
+			{
+				"pipelineReference": {
+					"referenceName": "PL_Increamental_Pipeline_with_Variable",
+					"type": "PipelineReference"
+				}
 			}
 		],
 		"type": "BlobEventsTrigger",
