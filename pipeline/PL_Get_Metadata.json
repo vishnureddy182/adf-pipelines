@@ -51,7 +51,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"expression": {
-						"value": "@activity('Check file exist').output.exists",
+						"value": "@activity('Check file exist').output.exists ",
 						"type": "Expression"
 					},
 					"ifTrueActivities": [

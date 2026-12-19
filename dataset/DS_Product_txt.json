@@ -10,7 +10,7 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"fileName": "SalesLT.Product.txt",
+				"fileName": "Products_100_records.csv",
 				"folderPath": "Product",
 				"fileSystem": "landing"
 			},
