@@ -96,7 +96,7 @@
 		],
 		"typeProperties": {
 			"schema": "dbo",
-			"table": "Address"
+			"table": "HW_table"
 		}
 	},
 	"type": "Microsoft.DataFactory/factories/datasets"
