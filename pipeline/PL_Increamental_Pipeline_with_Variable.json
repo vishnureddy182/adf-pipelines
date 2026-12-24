@@ -88,7 +88,7 @@
 					"source": {
 						"type": "AzureSqlSource",
 						"sqlReaderQuery": {
-							"value": "select * from saleslt.customer where ModifiedDate > '@{variables('HW_Date_var')}' and ModifiedDate <= '@{variables('DB_Date_var')}'",
+							"value": "select * from dbo.customer where CreatedDate > '@{variables('HW_Date_var')}' and CreatedDate <= '@{variables('DB_Date_var')}'",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00",
