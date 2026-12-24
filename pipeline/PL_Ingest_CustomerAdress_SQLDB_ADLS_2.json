@@ -46,8 +46,8 @@
 						"referenceName": "SQL_DB_Generic_DS",
 						"type": "DatasetReference",
 						"parameters": {
-							"schemaName": "saleslt",
-							"tableName": "CustomerAddress"
+							"schemaName": "dbo",
+							"tableName": "Customer"
 						}
 					}
 				],
