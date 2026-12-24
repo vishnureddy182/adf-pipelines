@@ -10,6 +10,7 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
+				"fileName": "hello.json",
 				"fileSystem": "landing"
 			}
 		},
