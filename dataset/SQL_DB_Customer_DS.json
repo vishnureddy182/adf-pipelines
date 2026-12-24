@@ -74,7 +74,7 @@
 		],
 		"typeProperties": {
 			"schema": "dbo",
-			"table": "Product"
+			"table": "Customer"
 		}
 	},
 	"type": "Microsoft.DataFactory/factories/datasets"
